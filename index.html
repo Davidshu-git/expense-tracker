@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>开销记录</title>
+    <script>
+      (function () {
+        var stored = localStorage.getItem('expense-tracker-theme');
+        var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = stored || system;
+      })();
+    </script>
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
@@ -13,7 +20,13 @@
           <h1>开销记录</h1>
           <p class="page-subtitle">记一笔日常开销，随手看看钱花在哪儿了</p>
         </div>
-        <button type="button" class="btn btn-ghost" id="reset-data">恢复示例数据</button>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深色模式">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">深色</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="reset-data">恢复示例数据</button>
+        </div>
       </header>
 
       <section class="summary" id="summary"></section>

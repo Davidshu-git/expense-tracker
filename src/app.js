@@ -19,6 +19,9 @@ const el = {
   toggleForm: document.getElementById('toggle-form'),
   cancelForm: document.getElementById('cancel-form'),
   resetData: document.getElementById('reset-data'),
+  themeToggle: document.getElementById('theme-toggle'),
+  themeIcon: document.querySelector('#theme-toggle .theme-icon'),
+  themeLabel: document.querySelector('#theme-toggle .theme-label'),
 };
 
 const state = {
@@ -154,7 +157,33 @@ function resetFormDefaults() {
   el.formCategory.value = CATEGORIES[0];
 }
 
+const THEME_KEY = 'expense-tracker-theme';
+
+function getStoredTheme() {
+  return localStorage.getItem(THEME_KEY);
+}
+
+function getSystemTheme() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === 'dark';
+  el.themeIcon.textContent = isDark ? '☀️' : '🌙';
+  el.themeLabel.textContent = isDark ? '浅色' : '深色';
+  el.themeToggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+}
+
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+}
+
 function init() {
+  applyTheme(getStoredTheme() ?? getSystemTheme());
+
   fillOptions(el.category, [ALL_CATEGORIES, ...CATEGORIES]);
   fillOptions(el.formCategory, CATEGORIES);
   resetFormDefaults();
@@ -187,6 +216,8 @@ function init() {
     state.expenses = SAMPLE_EXPENSES;
     render();
   });
+
+  el.themeToggle.addEventListener('click', toggleTheme);
 
   render();
 }
